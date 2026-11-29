@@ -121,7 +121,26 @@
                 <nav class="hidden md:flex space-x-8 items-center h-full pt-1">
                     <a href="/index.html" class="h-full flex items-center text-slate-600 border-b-2 border-transparent hover:text-brand-blue font-semibold text-[16px] transition px-2">회사소개</a>
                     <a href="/philosophy/philosophy.html" class="h-full flex items-center text-slate-600 border-b-2 border-transparent hover:text-brand-blue font-semibold text-[16px] transition px-2">회사철학</a>
-                    <a href="/treatment/code_artifact.html" class="h-full flex items-center text-brand-blue border-b-2 border-brand-blue font-bold text-[16px] transition px-2">치료소개</a>
+
+                    <!-- 일본암치료 드롭다운 메뉴 -->
+                    <div class="relative group h-full flex items-center">
+                        <a href="/treatment/code_artifact" class="h-full flex items-center gap-1.5 text-brand-blue border-b-2 border-brand-blue font-bold text-[16px] transition px-2">
+                            <span>일본암치료</span>
+                            <i class="fa-solid fa-chevron-down text-xs transition-transform duration-200 group-hover:rotate-180"></i>
+                        </a>
+                        <div class="absolute left-1/2 -translate-x-1/2 top-full w-48 bg-white rounded-xl shadow-xl border border-slate-100 py-2 opacity-0 invisible translate-y-2 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-200 z-50">
+                            <a href="/treatment/code_artifact" class="block px-4 py-2.5 text-[15px] font-semibold text-slate-700 hover:bg-slate-50 hover:text-brand-blue transition">
+                                일본 중입자치료
+                            </a>
+                            <a href="/nk-immunotherapy/nk-immunotherapy/" class="block px-4 py-2.5 text-[15px] font-semibold text-slate-700 hover:bg-slate-50 hover:text-brand-blue transition">
+                                NK면역치료
+                            </a>
+                            <a href="/tomotherapy/tomotherapy" class="block px-4 py-2.5 text-[15px] font-bold text-brand-blue bg-slate-50/70 hover:bg-slate-50 transition">
+                                토모테라피
+                            </a>
+                        </div>
+                    </div>
+
                     <a href="https://blog.naver.com/sangseoung_768" target="_blank" class="h-full flex items-center text-slate-600 border-b-2 border-transparent hover:text-brand-blue font-semibold text-[16px] transition px-2">치료칼럼</a>
                     <a href="/contact/contact.html" class="h-full flex items-center text-slate-600 border-b-2 border-transparent hover:text-brand-blue font-semibold text-[16px] transition px-2">문의하기</a>
                 </nav>
@@ -141,7 +160,20 @@
         <nav class="flex flex-col mt-4">
             <a href="/index.html" class="block py-4 text-lg font-bold text-slate-800 border-b border-slate-100">회사소개</a>
             <a href="/philosophy/philosophy.html" class="text-left text-lg font-bold text-slate-800 border-b border-slate-100 py-4 transition hover:text-brand-blue">회사철학</a>
-            <a href="/treatment/code_artifact.html" class="block py-4 text-lg font-bold text-brand-blue border-b border-slate-100">치료소개</a>
+
+            <!-- 모바일 일본암치료 서브메뉴 -->
+            <div class="border-b border-slate-100 py-4">
+                <button type="button" id="mobile-submenu-btn" class="w-full flex items-center justify-between text-left text-lg font-bold text-brand-blue transition hover:text-brand-blue focus:outline-none">
+                    <span>일본암치료</span>
+                    <i id="mobile-submenu-icon" class="fa-solid fa-chevron-down text-sm text-brand-blue rotate-180 transition-transform duration-200"></i>
+                </button>
+                <div id="mobile-submenu" class="flex flex-col space-y-3 mt-3 pl-4">
+                    <a href="/treatment/code_artifact" class="text-base font-semibold text-slate-600 hover:text-brand-blue transition">일본 중입자치료</a>
+                    <a href="/nk-immunotherapy/nk-immunotherapy/" class="text-base font-semibold text-slate-600 hover:text-brand-blue transition">NK면역치료</a>
+                    <a href="/tomotherapy/tomotherapy" class="text-base font-bold text-brand-blue transition">토모테라피</a>
+                </div>
+            </div>
+
             <a href="https://blog.naver.com/sangseoung_768" target="_blank" class="block py-4 text-lg font-bold text-slate-800 border-b border-slate-100">치료칼럼</a>
             <a href="/contact/contact.html" class="block py-4 text-lg font-bold text-slate-800 border-b border-slate-100">문의하기</a>
         </nav>
@@ -589,6 +621,17 @@
             if (menuBtn) menuBtn.addEventListener('click', openMenu);
             if (closeBtn) closeBtn.addEventListener('click', closeMenu);
             if (menuOverlay) menuOverlay.addEventListener('click', closeMenu);
+
+            const mobileSubmenuBtn = document.getElementById('mobile-submenu-btn');
+            const mobileSubmenu = document.getElementById('mobile-submenu');
+            const mobileSubmenuIcon = document.getElementById('mobile-submenu-icon');
+            if (mobileSubmenuBtn && mobileSubmenu) {
+                mobileSubmenuBtn.addEventListener('click', () => {
+                    mobileSubmenu.classList.toggle('hidden');
+                    mobileSubmenu.classList.toggle('flex');
+                    if (mobileSubmenuIcon) mobileSubmenuIcon.classList.toggle('rotate-180');
+                });
+            }
 
             // 상단 읽기 진행률 및 나선형 링 회전 갱신
             const progressBar = document.getElementById('reading-progress');

@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>토모테라피 | 희망중입자동행센터</title>
+    <link rel="icon" type="image/png" sizes="192x192" href="https://clinicmodoo.com//favicon.png">
+    <link rel="apple-touch-icon" href="https://clinicmodoo.com//favicon.png">
+    <meta property="og:image" content="https://clinicmodoo.com//favicon.png">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Pretendard Font -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Pretendard', 'sans-serif'], },
+                    colors: {
+                        brand: { navy: '#0B1527', blue: '#1A365D', gold: '#D4AF37', light: '#F8FAFC', },
+                        gold: { 400: '#FBBF24', 500: '#F59E0B' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* 기본 타이포그래피 및 하단 플로팅 여백 설정 */
+        body { font-family: 'Pretendard', sans-serif; -webkit-font-smoothing: antialiased; padding-bottom: 80px; overflow-x: hidden; }
+        @media (min-width: 768px) { body { padding-bottom: 0; } }
+        .word-keep { word-break: keep-all; }
+
+        /* 커스텀 스크롤바 */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0B1527; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 3px; }
+        ::-webkit-scrollbar-thumb:hover { background: #D4AF37; }
+
+        /* 상단 스크롤 진행률 바 */
+        #reading-progress {
+            position: fixed;
+            top: 80px;
+            left: 0;
+            height: 3px;
+            width: 0%;
+            background: linear-gradient(90deg, #1A365D, #D4AF37);
+            z-index: 50;
+            transition: width 0.12s linear;
+        }
+
+        /* 히어로 뱃지 부드러운 부유 애니메이션 */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-6px); }
+        }
+        .float-badge { animation: floatSlow 3.6s ease-in-out infinite; }
+
+        /* 스크롤 등장 애니메이션 */
+        .reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+
+        /* 순차 스태거 카드 등장 */
+        .stagger-item { opacity: 0; transform: translateY(18px); transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease; }
+        .stagger-item.active { opacity: 1; transform: translateY(0); }
+
+        /* 카드 호버 리프트 & 골드 보더 */
+        .brand-card { transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; }
+        .brand-card:hover { transform: translateY(-4px); box-shadow: 0 18px 34px -14px rgba(11, 21, 39, 0.16); border-color: #D4AF37; }
+
+        /* 사진 프레임 확대 전환 */
+        .photo-frame img { transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+        .photo-frame:hover img { transform: scale(1.04); }
+
+        /* 360도 나선형 빔 회전 & 슬라이스 웨이브 */
+        .ring-cw {
+            transform-origin: center;
+            transform: rotate(calc(var(--spin, 0) * 360deg));
+            transition: transform 0.14s linear;
+        }
+        @keyframes slicePulse {
+            0%, 100% { stroke-dashoffset: 0; opacity: 0.45; }
+            50% { stroke-dashoffset: -28; opacity: 0.95; }
+        }
+        .helical-slice-wave {
+            animation: slicePulse 3.2s ease-in-out infinite;
+        }
+
+        /* FAQ 아코디언 전환 */
+        .faq-answer {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .faq-item.open .faq-answer { grid-template-rows: 1fr; }
+        .faq-answer-inner { overflow: hidden; }
+        .faq-chevron { transition: transform 0.3s ease; }
+        .faq-item.open .faq-chevron { transform: rotate(180deg); }
+
+        /* 모바일 사이드 메뉴 전환 */
+        #mobile-menu { transform: translateX(100%); transition: transform 0.3s ease-in-out; }
+        #mobile-menu.open { transform: translateX(0); }
+    </style>
+</head>
+<body class="text-slate-800 bg-brand-light relative">
+
+    <!-- 상단 읽기 진행률 표시줄 -->
+    <div id="reading-progress" aria-hidden="true"></div>
+
+    <!-- Header & Navigation -->
+    <header class="fixed w-full bg-white/95 backdrop-blur-md z-50 border-b border-slate-100 transition-all duration-300 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <a href="/index.html" class="flex-shrink-0 flex items-center gap-2 cursor-pointer">
+                    <i class="fa-solid fa-shield-halved text-brand-blue text-3xl"></i>
+                    <span class="font-extrabold text-2xl text-brand-navy tracking-tight">희망<span class="text-brand-blue">중입자</span>동행센터</span>
+                </a>
+
+                <nav class="hidden md:flex space-x-8 items-center h-full pt-1">
+                    <a href="/index.html" class="h-full flex items-center text-slate-600 border-b-2 border-transparent hover:text-brand-blue font-semibold text-[16px] transition px-2">회사소개</a>
+                    <a href="/philosophy/philosophy.html" class="h-full flex items-center text-slate-600 border-b-2 border-transparent hover:text-brand-blue font-semibold text-[16px] transition px-2">회사철학</a>
+                    <a href="/treatment/code_artifact.html" class="h-full flex items-center text-brand-blue border-b-2 border-brand-blue font-bold text-[16px] transition px-2">치료소개</a>
+                    <a href="https://blog.naver.com/sangseoung_768" target="_blank" class="h-full flex items-center text-slate-600 border-b-2 border-transparent hover:text-brand-blue font-semibold text-[16px] transition px-2">치료칼럼</a>
+                    <a href="/contact/contact.html" class="h-full flex items-center text-slate-600 border-b-2 border-transparent hover:text-brand-blue font-semibold text-[16px] transition px-2">문의하기</a>
+                </nav>
+
+                <button id="menu-btn" class="md:hidden flex items-center justify-center text-brand-navy p-2 focus:outline-none" aria-label="메뉴 열기">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Sidebar Menu -->
+    <div id="mobile-menu" class="fixed inset-y-0 right-0 w-64 bg-white shadow-2xl z-[60] flex flex-col pt-20 px-6">
+        <button id="close-btn" class="absolute top-6 right-6 text-slate-400 hover:text-brand-navy text-2xl focus:outline-none" aria-label="메뉴 닫기">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+        <nav class="flex flex-col mt-4">
+            <a href="/index.html" class="block py-4 text-lg font-bold text-slate-800 border-b border-slate-100">회사소개</a>
+            <a href="/philosophy/philosophy.html" class="text-left text-lg font-bold text-slate-800 border-b border-slate-100 py-4 transition hover:text-brand-blue">회사철학</a>
+            <a href="/treatment/code_artifact.html" class="block py-4 text-lg font-bold text-brand-blue border-b border-slate-100">치료소개</a>
+            <a href="https://blog.naver.com/sangseoung_768" target="_blank" class="block py-4 text-lg font-bold text-slate-800 border-b border-slate-100">치료칼럼</a>
+            <a href="/contact/contact.html" class="block py-4 text-lg font-bold text-slate-800 border-b border-slate-100">문의하기</a>
+        </nav>
+    </div>
+
+    <div id="menu-overlay" class="fixed inset-0 bg-black/50 z-[55] hidden opacity-0 transition-opacity duration-300"></div>
+
+    <!-- Mobile Floating CTA -->
+    <div class="md:hidden fixed bottom-0 left-0 w-full bg-white border-t border-slate-200 p-3 z-[45] flex gap-2 pb-safe shadow-[0_-4px_20px_rgba(0,0,0,0.05)]">
+        <a href="tel:010-4642-7315" class="flex-1 bg-slate-100 text-brand-navy text-center py-3.5 rounded-xl font-bold text-[15px] flex items-center justify-center gap-2">
+            <i class="fa-solid fa-phone"></i> 전화상담
+        </a>
+        <a href="/contact/contact.html" class="flex-[1.5] bg-brand-navy text-white text-center py-3.5 rounded-xl font-bold text-[15px] flex items-center justify-center gap-2 shadow-lg">
+            무료 사전 판독 신청
+        </a>
+    </div>
+
+    <!-- Desktop Right Floating Quick Menu -->
+    <div class="hidden md:flex flex-col fixed right-0 top-1/2 transform -translate-y-1/2 z-50 bg-white shadow-[-5px_0_25px_rgba(0,0,0,0.1)] rounded-l-2xl overflow-hidden border border-r-0 border-slate-200">
+        <a href="https://blog.naver.com/sangseoung_768" target="_blank" class="flex flex-col items-center justify-center py-5 px-4 border-b border-slate-100 hover:bg-slate-50 transition-colors group w-24">
+            <div class="w-12 h-12 rounded-full bg-slate-100 text-brand-blue flex items-center justify-center text-xl mb-2 group-hover:scale-110 group-hover:bg-brand-blue group-hover:text-white transition-all duration-300">
+                <i class="fa-solid fa-book-open"></i>
+            </div>
+            <span class="text-[14px] font-bold text-slate-700">칼럼보기</span>
+        </a>
+        <a href="tel:010-4642-7315" class="flex flex-col items-center justify-center py-5 px-4 bg-brand-navy hover:bg-brand-blue transition-colors group w-24">
+            <div class="w-12 h-12 rounded-full bg-white/10 text-brand-gold flex items-center justify-center text-xl mb-2 group-hover:scale-110 group-hover:bg-brand-gold group-hover:text-brand-navy transition-all duration-300">
+                <i class="fa-solid fa-phone-volume"></i>
+            </div>
+            <span class="text-[14px] font-bold text-white">상담전화</span>
+        </a>
+    </div>
+
+    <main class="pt-20">
+
+        <!-- [1) 히어로 섹션] -->
+        <section class="relative w-full py-20 md:py-24 flex items-center justify-center overflow-hidden bg-brand-navy text-white border-b border-white/10">
+            <img src="tomo_planning.jpg" alt="토모테라피 치료 전 영상 확인과 부위별 맞춤 선량 설계" class="absolute inset-0 w-full h-full object-cover opacity-25">
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-navy via-brand-navy/85 to-brand-blue/70"></div>
+
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center reveal">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-brand-gold/40 text-brand-gold font-bold text-xs md:text-sm mb-5 float-badge">
+                    <i class="fa-solid fa-crosshairs"></i> 나선형 영상유도 방사선치료 · TOMOTHERAPY
+                </div>
+                <h1 class="text-4xl md:text-6xl font-extrabold text-white leading-tight mb-5 word-keep tracking-tight">
+                    어제 말고, <span class="text-brand-gold">오늘 자리</span>를 보고 쏩니다
+                </h1>
+                <p class="text-lg md:text-xl text-slate-300 max-w-2xl mx-auto leading-relaxed word-keep font-light">
+                    토모테라피의 원리부터 검토 이유, 한국·일본 비교와 대상 암까지<br class="hidden sm:inline"> 사진과 영상 위주로 간결하게 정리했습니다.
+                </p>
+            </div>
+        </section>
+
+        <!-- [2) 토모테라피란 무엇인가: CT 영상 확인 + 360도 나선형 선량 조절 + 5만+ 조각] -->
+        <section class="py-20 md:py-24 bg-white overflow-hidden">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <div class="flex flex-col lg:grid lg:grid-cols-12 gap-8 lg:gap-10 items-center reveal">
+                    <div class="lg:col-span-6 w-full">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-100 text-brand-blue font-bold text-sm mb-4">
+                            <i class="fa-solid fa-bullseye text-brand-gold"></i> 1. 토모테라피란 무엇인가
+                        </div>
+                        <h2 class="text-3xl md:text-4xl font-extrabold text-brand-navy mb-4 leading-tight word-keep">
+                            CT 영상 확인과 360° 나선형<br>선량 조절 방사선치료입니다.
+                        </h2>
+                        <p class="text-base md:text-lg text-slate-600 leading-relaxed word-keep mb-5">
+                            치료 전 CT로 오늘 자리를 확인하고, 360도 회전하며 5만 개가 넘는 미세 빔 조각(beamlets)으로 세기를 나눠 표적에 집중 조사합니다.
+                        </p>
+                        <div class="bg-brand-light border-l-4 border-brand-gold p-5 rounded-r-2xl brand-card">
+                            <p class="text-slate-700 leading-relaxed word-keep text-sm md:text-base">
+                                <strong class="text-brand-navy">💡 핵심 요약:</strong> 오늘 위치를 확인한 뒤, <strong>5만+ 조각 단위로 세기를 세밀하게 나눠</strong> 모양에 맞춰 쏩니다.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-6 w-full space-y-5">
+                        <!-- 치료 전 영상 확인과 부위별 맞춤 선량 설계 (tomo_chemo_compare.mp4 자동재생, 자막이 잘 보이도록 세로 높이 확대) -->
+                        <div class="rounded-3xl overflow-hidden border border-slate-200 shadow-md bg-brand-navy">
+                            <video autoplay loop muted playsinline class="w-full h-80 md:h-[440px] lg:h-[480px] object-contain block">
+                                <source src="tomo_chemo_compare.mp4" type="video/mp4">
+                            </video>
+                        </div>
+
+                        <div class="rounded-3xl border border-slate-200 bg-brand-navy text-white p-5 md:p-6 shadow-md flex items-center gap-5 brand-card">
+                            <div class="relative w-28 h-28 md:w-32 md:h-32 flex-shrink-0 flex items-center justify-center rounded-full bg-white/5 border border-brand-gold/30">
+                                <svg viewBox="0 0 220 220" class="w-24 h-24 md:w-28 md:h-28 ring-cw" id="helical-ring" aria-hidden="true">
+                                    <circle cx="110" cy="110" r="84" fill="none" stroke="rgba(212,175,55,0.45)" stroke-width="2.5" stroke-dasharray="12 6" />
+                                    <path d="M 48 82 Q 110 56 172 82 M 42 110 Q 110 86 178 110 M 48 138 Q 110 116 172 138" fill="none" stroke="#FBBF24" stroke-width="2.2" stroke-dasharray="7 5" class="helical-slice-wave" />
+                                </svg>
+                                <div class="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
+                                    <span class="text-[10px] font-bold text-slate-300">360° 나선형</span>
+                                    <span class="text-xs font-extrabold text-brand-gold word-keep">5만+ 조각</span>
+                                </div>
+                            </div>
+                            <div>
+                                <span class="text-xs font-extrabold px-2.5 py-0.5 rounded bg-white/10 text-brand-gold inline-block mb-1.5">
+                                    CT 영상유도 · 세기조절
+                                </span>
+                                <h3 class="text-lg md:text-xl font-extrabold text-white mb-1 word-keep">
+                                    표적 집중 · 주변 보호
+                                </h3>
+                                <p class="text-slate-300 text-xs md:text-sm leading-relaxed word-keep">
+                                    오늘 위치에 맞춰 필요한 곳에 선량을 모으고 인근 장기를 보호합니다.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- [3) 왜 고려할까요?: 전신 순환 치료와 달리 표적 부위를 정교하게 겨냥 + tomo_planning.jpg] -->
+        <section class="py-20 md:py-24 bg-brand-navy text-white border-y border-white/10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                    <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/10 text-brand-gold font-bold text-xs md:text-sm mb-3">
+                        <i class="fa-solid fa-heart-pulse"></i> 2. 왜 고려할까요?
+                    </span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-white mb-3 word-keep">
+                        전신에 퍼지는 것과 달리<br>표적 부위를 정교하게 겨냥합니다.
+                    </h2>
+                    <p class="text-base md:text-lg text-slate-300 font-light word-keep">
+                        약물이 몸 전체를 순환하는 방식과 달리, 필요한 부위에 집중해 주변 장기를 보호합니다.
+                    </p>
+                </div>
+
+                <!-- 전신 순환 약물 vs 표적 부위 집중 방사선 비교 (tomo_planning.jpg) -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-12 reveal">
+                    <div class="lg:col-span-6">
+                        <div class="photo-frame rounded-3xl overflow-hidden border border-white/15 shadow-lg bg-slate-900">
+                            <img src="tomo_planning.jpg" alt="전신 순환 약물 vs 표적 부위 집중 방사선 비교" class="w-full h-64 md:h-72 object-cover">
+                            <p class="px-5 py-3 text-xs md:text-sm text-brand-gold font-semibold bg-slate-900 border-t border-white/10 word-keep">
+                                전신 순환 약물 vs 표적 부위 집중 방사선 비교
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-6 space-y-4">
+                        <div class="bg-white/5 border border-white/10 rounded-2xl p-6 brand-card">
+                            <span class="text-xs font-extrabold px-2.5 py-0.5 rounded bg-white/10 text-slate-200 inline-block mb-2">
+                                전신 순환 접근
+                            </span>
+                            <h3 class="text-lg md:text-xl font-extrabold text-white mb-1.5 word-keep">
+                                몸 전체로 퍼지는 전신 작용
+                            </h3>
+                            <p class="text-slate-300 text-sm leading-relaxed word-keep">
+                                전신 흐름을 다루지만 피로감이나 혈액수치 변화 등 전신 반응이 동반될 수 있습니다.
+                            </p>
+                        </div>
+
+                        <div class="bg-white/10 border border-brand-gold/40 rounded-2xl p-6 brand-card">
+                            <span class="text-xs font-extrabold px-2.5 py-0.5 rounded bg-brand-gold/20 text-brand-gold inline-block mb-2">
+                                표적 부위 집중 조준
+                            </span>
+                            <h3 class="text-lg md:text-xl font-extrabold text-white mb-1.5 word-keep">
+                                원하는 자리만 정교하게 겨냥
+                            </h3>
+                            <p class="text-slate-200 text-sm leading-relaxed word-keep">
+                                병변 부위에 선량을 모아 국소 조절을 살피고 주변 정상 장기 부담을 줄입니다.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 stagger-group">
+                    <div class="bg-white/5 border border-white/10 p-6 rounded-2xl stagger-item brand-card">
+                        <div class="text-brand-gold font-extrabold text-sm mb-1.5">POINT 01</div>
+                        <h3 class="text-base font-extrabold text-white mb-1 word-keep">오늘 위치 확인</h3>
+                        <p class="text-slate-300 text-xs md:text-sm word-keep">치료 전 CT로 자리 오차를 줄입니다.</p>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 p-6 rounded-2xl stagger-item brand-card">
+                        <div class="text-brand-gold font-extrabold text-sm mb-1.5">POINT 02</div>
+                        <h3 class="text-base font-extrabold text-white mb-1 word-keep">인접 장기 보호</h3>
+                        <p class="text-slate-300 text-xs md:text-sm word-keep">가까운 정상 장기의 노출을 낮춥니다.</p>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 p-6 rounded-2xl stagger-item brand-card">
+                        <div class="text-brand-gold font-extrabold text-sm mb-1.5">POINT 03</div>
+                        <h3 class="text-base font-extrabold text-white mb-1 word-keep">복잡한 형태 대응</h3>
+                        <p class="text-slate-300 text-xs md:text-sm word-keep">길거나 불규칙한 병변도 세기를 나눕니다.</p>
+                    </div>
+                    <div class="bg-white/5 border border-white/10 p-6 rounded-2xl stagger-item brand-card">
+                        <div class="text-brand-gold font-extrabold text-sm mb-1.5">POINT 04</div>
+                        <h3 class="text-base font-extrabold text-white mb-1 word-keep">일상 리듬 유지</h3>
+                        <p class="text-slate-300 text-xs md:text-sm word-keep">절개 없이 회차 일정에 맞춰 진행합니다.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- [4) 한국 vs 일본 비교] -->
+        <section class="py-20 md:py-24 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+                <div class="text-center max-w-3xl mx-auto mb-12 reveal">
+                    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-slate-100 text-brand-blue font-extrabold text-sm mb-3">
+                        3. 🇰🇷 한국 vs 🇯🇵 일본
+                    </span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-brand-navy mb-4 word-keep">
+                        한국과 일본, 함께 비교해 보세요
+                    </h2>
+                    <p class="text-base md:text-lg text-slate-600 leading-relaxed word-keep">
+                        일본은 세계적으로 방사선 의학과 세포 치료 분야에서 선도적인 위치를 차지하고 있습니다. 한국에서는 일부 제한적으로 시행되거나 연구 단계인 치료가 일본에서는 이미 임상 현장에서 활용되는 경우가 많습니다.
+                    </p>
+                </div>
+
+                <!-- 한국 vs 일본 비교 표 -->
+                <div class="overflow-x-auto rounded-3xl border border-slate-200 shadow-sm reveal">
+                    <table class="w-full text-left border-collapse min-w-[620px]">
+                        <thead>
+                            <tr class="bg-brand-navy text-white">
+                                <th class="py-4 px-6 font-bold w-1/5">비교 항목</th>
+                                <th class="py-4 px-6 font-bold w-2/5">🇰🇷 한국</th>
+                                <th class="py-4 px-6 font-bold w-2/5 text-brand-gold">🇯🇵 일본</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-200 text-sm md:text-base">
+                            <tr class="bg-white hover:bg-slate-50 transition">
+                                <td class="py-4 px-6 font-bold text-brand-navy bg-slate-50/80">기술·임상 활용</td>
+                                <td class="py-4 px-6 text-slate-600 word-keep">국내 병원 진료 체계 · 일부 제한·연구 단계 치료 존재</td>
+                                <td class="py-4 px-6 text-slate-800 font-semibold word-keep">방사선 의학·세포 치료 선도 · 임상 현장 활용 폭 넓음</td>
+                            </tr>
+                            <tr class="bg-white hover:bg-slate-50 transition">
+                                <td class="py-4 px-6 font-bold text-brand-navy bg-slate-50/80">치료 일정</td>
+                                <td class="py-4 px-6 text-slate-600 word-keep">국내 병원 예약·회차 일정에 맞춰 진행</td>
+                                <td class="py-4 px-6 text-slate-800 font-semibold word-keep">현지 병원 회차 및 체류 기간 조율 필요</td>
+                            </tr>
+                            <tr class="bg-white hover:bg-slate-50 transition">
+                                <td class="py-4 px-6 font-bold text-brand-navy bg-slate-50/80">이동·동행</td>
+                                <td class="py-4 px-6 text-slate-800 font-semibold word-keep">국내 거주·통원 중심, 이동 부담 적음</td>
+                                <td class="py-4 px-6 text-slate-600 word-keep">해외 이동·숙박·보호자 동행 준비 필요</td>
+                            </tr>
+                            <tr class="bg-white hover:bg-slate-50 transition">
+                                <td class="py-4 px-6 font-bold text-brand-navy bg-slate-50/80">비용</td>
+                                <td class="py-4 px-6 text-slate-800 font-semibold word-keep">건강보험·국내 진료 기준 적용 여지</td>
+                                <td class="py-4 px-6 text-slate-600 word-keep">해외 진료비 및 항공·체류비 별도 발생</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- [5) 어떤 암에 해당될까요? + tomo_records_check.png] -->
+        <section class="py-20 md:py-24 bg-brand-light border-y border-slate-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12 reveal">
+                    <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-brand-navy text-brand-gold font-bold text-xs md:text-sm mb-3">
+                        <i class="fa-solid fa-stethoscope"></i> 4. 적용 검토 상황
+                    </span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-brand-navy mb-3 word-keep">
+                        어떤 암에 해당될까요?
+                    </h2>
+                    <p class="text-base md:text-lg text-slate-600 word-keep">
+                        진단서·영상 기록을 바탕으로 병변 조건을 먼저 확인합니다.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center reveal">
+                    <div class="lg:col-span-5">
+                        <div class="photo-frame rounded-3xl overflow-hidden border border-slate-200 shadow-md bg-brand-navy">
+                            <img src="tomo_records_check.png" onerror="this.onerror=null;this.src='tomo_records_check.jpg';" alt="진단서·영상 기록을 바탕으로 병변 조건을 먼저 확인하는 모습" class="w-full h-64 md:h-80 object-cover block">
+                            <p class="px-5 py-3 text-xs md:text-sm text-slate-200 font-medium bg-brand-navy border-t border-white/10 word-keep">
+                                진단서·영상 기록을 바탕으로 병변 조건을 먼저 확인합니다.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5 stagger-group">
+                        <div class="bg-white border border-slate-200 rounded-2xl p-6 stagger-item brand-card">
+                            <div class="w-10 h-10 rounded-xl bg-brand-navy text-brand-gold flex items-center justify-center mb-3">
+                                <i class="fa-solid fa-shapes"></i>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-brand-navy mb-1.5 word-keep">불규칙 모양 · 민감 장기 인접 암</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed word-keep">
+                                폐·간·두경부·전립선 등 주변 정상 장기 보호가 중요한 국소 병변에 세기조절 조준을 검토합니다.
+                            </p>
+                        </div>
+
+                        <div class="bg-white border border-slate-200 rounded-2xl p-6 stagger-item brand-card">
+                            <div class="w-10 h-10 rounded-xl bg-brand-blue text-white flex items-center justify-center mb-3">
+                                <i class="fa-solid fa-location-crosshairs"></i>
+                            </div>
+                            <h3 class="text-lg font-extrabold text-brand-navy mb-1.5 word-keep">다발성 · 재발 또는 전이 병변</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed word-keep">
+                                여러 부위에 흩어진 병변이나 재발·전이 병변 중 국소 제어가 필요한 경우 검토 대상이 됩니다.
+                            </p>
+                        </div>
+
+                        <div class="bg-white border border-slate-200 rounded-2xl p-6 stagger-item brand-card sm:col-span-2">
+                            <div class="flex items-start gap-3.5">
+                                <div class="w-10 h-10 rounded-xl bg-brand-navy text-brand-gold flex items-center justify-center flex-shrink-0 mt-0.5">
+                                    <i class="fa-solid fa-clipboard-check"></i>
+                                </div>
+                                <div>
+                                    <h3 class="text-lg font-extrabold text-brand-navy mb-1 word-keep">비수술 · 정밀 국소 대안 검토 및 사전 확인</h3>
+                                    <p class="text-slate-600 text-sm leading-relaxed word-keep">
+                                        수술 부담이나 체력·이전 치료 이력으로 정밀 국소 치료를 살피는 경우에도, <strong class="text-brand-navy">진단서·영상 기록을 바탕으로 병변 조건을 먼저 확인합니다.</strong>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- [6) 자주 묻는 질문 (FAQ 아코디언)] -->
+        <section class="py-20 md:py-24 bg-white">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-12 reveal">
+                    <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-slate-100 text-brand-blue font-bold text-xs md:text-sm mb-3">
+                        <i class="fa-solid fa-circle-question"></i> 5. 자주 묻는 질문
+                    </span>
+                    <h2 class="text-3xl md:text-4xl font-extrabold text-brand-navy word-keep">
+                        궁금한 점을 짧게 모았습니다
+                    </h2>
+                </div>
+
+                <div class="space-y-4 reveal" id="faq-list">
+                    <div class="faq-item open border border-slate-200 rounded-2xl bg-brand-light overflow-hidden">
+                        <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-base md:text-lg text-brand-navy hover:bg-slate-100/70 transition">
+                            <span class="word-keep">Q. 수술이 어렵거나 재발·전이된 암에도 고려할 수 있나요?</span>
+                            <i class="fa-solid fa-chevron-down faq-chevron text-brand-blue flex-shrink-0"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <div class="px-6 pb-6 pt-1 text-slate-600 leading-relaxed word-keep text-sm md:text-base">
+                                    병변 위치와 모양, 이전 치료 이력에 따라 국소 조절 목적으로 검토될 수 있으나, 진단과 영상 판독을 통한 전문의 확인이 필요합니다.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item border border-slate-200 rounded-2xl bg-brand-light overflow-hidden">
+                        <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-base md:text-lg text-brand-navy hover:bg-slate-100/70 transition">
+                            <span class="word-keep">Q. 국소 치료인데도 방사선 반응이 생길 수 있나요?</span>
+                            <i class="fa-solid fa-chevron-down faq-chevron text-brand-blue flex-shrink-0"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <div class="px-6 pb-6 pt-1 text-slate-600 leading-relaxed word-keep text-sm md:text-base">
+                                    치료 부위와 누적 횟수에 따라 피로감이나 인근 피부·점막 자극 등 반응이 나타날 수 있으므로 경과를 확인합니다.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item border border-slate-200 rounded-2xl bg-brand-light overflow-hidden">
+                        <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-base md:text-lg text-brand-navy hover:bg-slate-100/70 transition">
+                            <span class="word-keep">Q. 치료 횟수와 한 번 걸리는 시간은 어느 정도인가요?</span>
+                            <i class="fa-solid fa-chevron-down faq-chevron text-brand-blue flex-shrink-0"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <div class="px-6 pb-6 pt-1 text-slate-600 leading-relaxed word-keep text-sm md:text-base">
+                                    위치 확인과 조사를 합쳐 회당 수 분~20~30분 안팎이며, 총 횟수는 병변 부위와 치료 계획에 따라 달라집니다.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="faq-item border border-slate-200 rounded-2xl bg-brand-light overflow-hidden">
+                        <button type="button" class="faq-trigger w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-bold text-base md:text-lg text-brand-navy hover:bg-slate-100/70 transition">
+                            <span class="word-keep">Q. 상담할 때 어떤 기록을 준비하면 좋나요?</span>
+                            <i class="fa-solid fa-chevron-down faq-chevron text-brand-blue flex-shrink-0"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <div class="faq-answer-inner">
+                                <div class="px-6 pb-6 pt-1 text-slate-600 leading-relaxed word-keep text-sm md:text-base">
+                                    진단서, 최근 CT·MRI 등 영상 검사 및 판독지, 이전 수술·항암·방사선 치료 내역을 준비하시면 확인에 도움이 됩니다.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- [7) 하단 콜투액션] -->
+        <section class="py-20 md:py-24 bg-brand-navy text-white border-t border-white/10 text-center">
+            <div class="max-w-4xl mx-auto px-4 reveal">
+                <span class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-white/10 text-brand-gold font-bold text-xs md:text-sm mb-4">
+                    <i class="fa-solid fa-shield-halved"></i> 사전 검토 안내
+                </span>
+                <h2 class="text-3xl md:text-5xl font-extrabold text-white mb-4 leading-tight word-keep">
+                    지금 상황에 맞는지,<br>
+                    <span class="text-brand-gold">먼저 확인해 보세요.</span>
+                </h2>
+                <p class="text-base md:text-xl text-slate-300 mb-10 word-keep font-light">
+                    진단 기록을 바탕으로 현실적인 선택지를 함께 살펴봅니다.
+                </p>
+                <a href="/contact/contact.html" class="inline-block bg-gold-500 hover:bg-gold-400 text-brand-navy font-extrabold text-lg md:text-xl py-4 px-12 rounded-full shadow-[0_0_35px_rgba(245,158,11,0.35)] transform transition hover:scale-105 hover:-translate-y-0.5">
+                    무료 사전 판독 신청
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Global Footer -->
+    <footer class="bg-[#050A13] text-slate-400 py-12 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row justify-between items-center md:items-start gap-8">
+                <div class="text-center md:text-left">
+                    <div class="flex items-center gap-2 mb-4 justify-center md:justify-start">
+                        <i class="fa-solid fa-shield-halved text-slate-500 text-2xl"></i>
+                        <span class="font-extrabold text-xl text-white tracking-tight">희망<span class="text-slate-500">중입자</span>동행센터</span>
+                    </div>
+                    <p class="text-sm leading-relaxed text-slate-500">
+                        상호: 희망중입자동행센터 | 사업자: 470-88-02864 | 대표자: 유동현<br>
+                        주소: 서울특별시 금천구 가산디지털2로 135, 19층
+                    </p>
+                </div>
+            </div>
+            <div class="border-t border-white/10 mt-10 pt-8 text-center text-xs text-slate-600">
+                &copy; 2026 희망중입자동행센터. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // 모바일 메뉴 열기/닫기 제어
+            const menuBtn = document.getElementById('menu-btn');
+            const closeBtn = document.getElementById('close-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuOverlay = document.getElementById('menu-overlay');
+
+            function openMenu() {
+                if (!mobileMenu || !menuOverlay) return;
+                mobileMenu.classList.add('open');
+                menuOverlay.classList.remove('hidden');
+                setTimeout(() => menuOverlay.classList.remove('opacity-0'), 10);
+            }
+
+            function closeMenu() {
+                if (!mobileMenu || !menuOverlay) return;
+                mobileMenu.classList.remove('open');
+                menuOverlay.classList.add('opacity-0');
+                setTimeout(() => menuOverlay.classList.add('hidden'), 300);
+            }
+
+            if (menuBtn) menuBtn.addEventListener('click', openMenu);
+            if (closeBtn) closeBtn.addEventListener('click', closeMenu);
+            if (menuOverlay) menuOverlay.addEventListener('click', closeMenu);
+
+            // 상단 읽기 진행률 및 나선형 링 회전 갱신
+            const progressBar = document.getElementById('reading-progress');
+            const helicalRing = document.getElementById('helical-ring');
+
+            function updateScrollProgress() {
+                try {
+                    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+                    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+                    const ratio = docHeight > 0 ? Math.min(1, Math.max(0, scrollTop / docHeight)) : 0;
+                    if (progressBar) progressBar.style.width = `${ratio * 100}%`;
+                    if (helicalRing) helicalRing.style.setProperty('--spin', (ratio * 1.5).toFixed(4));
+                } catch (err) {
+                    // 스크롤 계산 예외 방어
+                }
+            }
+
+            window.addEventListener('scroll', updateScrollProgress, { passive: true });
+            updateScrollProgress();
+
+            // FAQ 아코디언 토글
+            document.querySelectorAll('.faq-trigger').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const item = btn.closest('.faq-item');
+                    if (item) item.classList.toggle('open');
+                });
+            });
+
+            // IntersectionObserver 기반 섹션 및 스태거 카드 등장 애니메이션
+            const observerOptions = {
+                root: null,
+                rootMargin: '0px 0px -8% 0px',
+                threshold: 0.1
+            };
+
+            if ('IntersectionObserver' in window) {
+                const revealObserver = new IntersectionObserver((entries, obs) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('active');
+                            obs.unobserve(entry.target);
+                        }
+                    });
+                }, observerOptions);
+
+                document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+                document.querySelectorAll('.stagger-group').forEach(group => {
+                    const groupObserver = new IntersectionObserver((entries, obs) => {
+                        entries.forEach(entry => {
+                            if (entry.isIntersecting) {
+                                const items = entry.target.querySelectorAll('.stagger-item');
+                                items.forEach((item, index) => {
+                                    setTimeout(() => {
+                                        item.classList.add('active');
+                                    }, index * 110);
+                                });
+                                obs.unobserve(entry.target);
+                            }
+                        });
+                    }, observerOptions);
+                    groupObserver.observe(group);
+                });
+            } else {
+                document.querySelectorAll('.reveal, .stagger-item').forEach(el => el.classList.add('active'));
+            }
+        });
+    </script>
+</body>
+</html>

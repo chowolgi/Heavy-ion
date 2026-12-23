@@ -2,11 +2,17 @@
 <html lang="ko" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>토모테라피 | 희망중입자동행센터</title>
-    <link rel="icon" type="image/png" sizes="192x192" href="https://clinicmodoo.com//favicon.png">
-    <link rel="apple-touch-icon" href="https://clinicmodoo.com//favicon.png">
-    <meta property="og:image" content="https://clinicmodoo.com//favicon.png">
+    <meta name="description" content="CT로 위치를 확인하고 360도 회전하며 조사하는 토모테라피의 원리, 한국과 일본 비교, 검토 대상과 준비할 기록을 정리했습니다.">
+    <link rel="canonical" href="https://clinicmodoo.com/tomotherapy/tomotherapy">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="토모테라피 | 희망중입자동행센터">
+    <meta property="og:description" content="CT로 위치를 확인하고 360도 회전하며 조사하는 토모테라피의 원리, 한국과 일본 비교, 검토 대상과 준비할 기록을 정리했습니다.">
+    <meta property="og:url" content="https://clinicmodoo.com/tomotherapy/tomotherapy">
+    <link rel="icon" type="image/png" sizes="192x192" href="https://clinicmodoo.com/favicon.png">
+    <link rel="apple-touch-icon" href="https://clinicmodoo.com/favicon.png">
+    <meta property="og:image" content="https://clinicmodoo.com/favicon.png">
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- FontAwesome Icons -->
@@ -113,14 +119,14 @@
     <header class="fixed w-full bg-white/95 backdrop-blur-md z-50 border-b border-slate-100 transition-all duration-300 shadow-sm">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20">
-                <a href="/index.html" class="flex-shrink-0 flex items-center gap-2 cursor-pointer">
+                <a href="/" class="flex-shrink-0 flex items-center gap-2 cursor-pointer">
                     <i class="fa-solid fa-shield-halved text-brand-blue text-3xl"></i>
                     <span class="font-extrabold text-2xl text-brand-navy tracking-tight">희망<span class="text-brand-blue">중입자</span>동행센터</span>
                 </a>
 
                 <nav class="hidden md:flex space-x-8 items-center h-full pt-1">
-                    <a href="/index.html" class="h-full flex items-center text-slate-600 border-b-2 border-transparent hover:text-brand-blue font-semibold text-[16px] transition px-2">회사소개</a>
-                    <a href="/philosophy/philosophy.html" class="h-full flex items-center text-slate-600 border-b-2 border-transparent hover:text-brand-blue font-semibold text-[16px] transition px-2">회사철학</a>
+                    <a href="/" class="h-full flex items-center text-slate-600 border-b-2 border-transparent hover:text-brand-blue font-semibold text-[16px] transition px-2">회사소개</a>
+                    <a href="/philosophy/philosophy" class="h-full flex items-center text-slate-600 border-b-2 border-transparent hover:text-brand-blue font-semibold text-[16px] transition px-2">회사철학</a>
 
                     <!-- 일본암치료 드롭다운 메뉴 -->
                     <div class="relative group h-full flex items-center">
@@ -132,7 +138,7 @@
                             <a href="/treatment/code_artifact" class="block px-4 py-2.5 text-[15px] font-semibold text-slate-700 hover:bg-slate-50 hover:text-brand-blue transition">
                                 일본 중입자치료
                             </a>
-                            <a href="/nk-immunotherapy/nk-immunotherapy/" class="block px-4 py-2.5 text-[15px] font-semibold text-slate-700 hover:bg-slate-50 hover:text-brand-blue transition">
+                            <a href="/nk-immunotherapy/nk-immunotherapy" class="block px-4 py-2.5 text-[15px] font-semibold text-slate-700 hover:bg-slate-50 hover:text-brand-blue transition">
                                 NK면역치료
                             </a>
                             <a href="/tomotherapy/tomotherapy" class="block px-4 py-2.5 text-[15px] font-bold text-brand-blue bg-slate-50/70 hover:bg-slate-50 transition">
@@ -141,8 +147,8 @@
                         </div>
                     </div>
 
-                    <a href="https://blog.naver.com/sangseoung_768" target="_blank" class="h-full flex items-center text-slate-600 border-b-2 border-transparent hover:text-brand-blue font-semibold text-[16px] transition px-2">치료칼럼</a>
-                    <a href="/contact/contact.html" class="h-full flex items-center text-slate-600 border-b-2 border-transparent hover:text-brand-blue font-semibold text-[16px] transition px-2">문의하기</a>
+                    <a href="https://blog.naver.com/sangseoung_768" target="_blank" rel="noopener" class="h-full flex items-center text-slate-600 border-b-2 border-transparent hover:text-brand-blue font-semibold text-[16px] transition px-2">치료칼럼</a>
+                    <a href="/contact/contact" class="h-full flex items-center text-slate-600 border-b-2 border-transparent hover:text-brand-blue font-semibold text-[16px] transition px-2">문의하기</a>
                 </nav>
 
                 <button id="menu-btn" class="md:hidden flex items-center justify-center text-brand-navy p-2 focus:outline-none" aria-label="메뉴 열기">
@@ -158,8 +164,8 @@
             <i class="fa-solid fa-xmark"></i>
         </button>
         <nav class="flex flex-col mt-4">
-            <a href="/index.html" class="block py-4 text-lg font-bold text-slate-800 border-b border-slate-100">회사소개</a>
-            <a href="/philosophy/philosophy.html" class="text-left text-lg font-bold text-slate-800 border-b border-slate-100 py-4 transition hover:text-brand-blue">회사철학</a>
+            <a href="/" class="block py-4 text-lg font-bold text-slate-800 border-b border-slate-100">회사소개</a>
+            <a href="/philosophy/philosophy" class="text-left text-lg font-bold text-slate-800 border-b border-slate-100 py-4 transition hover:text-brand-blue">회사철학</a>
 
             <!-- 모바일 일본암치료 서브메뉴 -->
             <div class="border-b border-slate-100 py-4">
@@ -169,13 +175,13 @@
                 </button>
                 <div id="mobile-submenu" class="flex flex-col space-y-3 mt-3 pl-4">
                     <a href="/treatment/code_artifact" class="text-base font-semibold text-slate-600 hover:text-brand-blue transition">일본 중입자치료</a>
-                    <a href="/nk-immunotherapy/nk-immunotherapy/" class="text-base font-semibold text-slate-600 hover:text-brand-blue transition">NK면역치료</a>
+                    <a href="/nk-immunotherapy/nk-immunotherapy" class="text-base font-semibold text-slate-600 hover:text-brand-blue transition">NK면역치료</a>
                     <a href="/tomotherapy/tomotherapy" class="text-base font-bold text-brand-blue transition">토모테라피</a>
                 </div>
             </div>
 
-            <a href="https://blog.naver.com/sangseoung_768" target="_blank" class="block py-4 text-lg font-bold text-slate-800 border-b border-slate-100">치료칼럼</a>
-            <a href="/contact/contact.html" class="block py-4 text-lg font-bold text-slate-800 border-b border-slate-100">문의하기</a>
+            <a href="https://blog.naver.com/sangseoung_768" target="_blank" rel="noopener" class="block py-4 text-lg font-bold text-slate-800 border-b border-slate-100">치료칼럼</a>
+            <a href="/contact/contact" class="block py-4 text-lg font-bold text-slate-800 border-b border-slate-100">문의하기</a>
         </nav>
     </div>
 
@@ -186,14 +192,14 @@
         <a href="tel:010-4642-7315" class="flex-1 bg-slate-100 text-brand-navy text-center py-3.5 rounded-xl font-bold text-[15px] flex items-center justify-center gap-2">
             <i class="fa-solid fa-phone"></i> 전화상담
         </a>
-        <a href="/contact/contact.html" class="flex-[1.5] bg-brand-navy text-white text-center py-3.5 rounded-xl font-bold text-[15px] flex items-center justify-center gap-2 shadow-lg">
+        <a href="/contact/contact" class="flex-[1.5] bg-brand-navy text-white text-center py-3.5 rounded-xl font-bold text-[15px] flex items-center justify-center gap-2 shadow-lg">
             무료 사전 판독 신청
         </a>
     </div>
 
     <!-- Desktop Right Floating Quick Menu -->
     <div class="hidden md:flex flex-col fixed right-0 top-1/2 transform -translate-y-1/2 z-50 bg-white shadow-[-5px_0_25px_rgba(0,0,0,0.1)] rounded-l-2xl overflow-hidden border border-r-0 border-slate-200">
-        <a href="https://blog.naver.com/sangseoung_768" target="_blank" class="flex flex-col items-center justify-center py-5 px-4 border-b border-slate-100 hover:bg-slate-50 transition-colors group w-24">
+        <a href="https://blog.naver.com/sangseoung_768" target="_blank" rel="noopener" class="flex flex-col items-center justify-center py-5 px-4 border-b border-slate-100 hover:bg-slate-50 transition-colors group w-24">
             <div class="w-12 h-12 rounded-full bg-slate-100 text-brand-blue flex items-center justify-center text-xl mb-2 group-hover:scale-110 group-hover:bg-brand-blue group-hover:text-white transition-all duration-300">
                 <i class="fa-solid fa-book-open"></i>
             </div>
@@ -305,7 +311,7 @@
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center mb-12 reveal">
                     <div class="lg:col-span-6">
                         <div class="photo-frame rounded-3xl overflow-hidden border border-white/15 shadow-lg bg-slate-900">
-                            <img src="tomo_planning.jpg" alt="전신 순환 약물 vs 표적 부위 집중 방사선 비교" class="w-full h-64 md:h-72 object-cover">
+                            <img loading="lazy" src="tomo_planning.jpg" alt="전신 순환 약물 vs 표적 부위 집중 방사선 비교" class="w-full h-64 md:h-72 object-cover">
                             <p class="px-5 py-3 text-xs md:text-sm text-brand-gold font-semibold bg-slate-900 border-t border-white/10 word-keep">
                                 전신 순환 약물 vs 표적 부위 집중 방사선 비교
                             </p>
@@ -436,7 +442,7 @@
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center reveal">
                     <div class="lg:col-span-5">
                         <div class="photo-frame rounded-3xl overflow-hidden border border-slate-200 shadow-md bg-brand-navy">
-                            <img src="tomo_records_check.png" onerror="this.onerror=null;this.src='tomo_records_check.jpg';" alt="진단서·영상 기록을 바탕으로 병변 조건을 먼저 확인하는 모습" class="w-full h-64 md:h-80 object-cover block">
+                            <img loading="lazy" src="tomo_records_check.png" onerror="this.onerror=null;this.src='tomo_records_check.jpg';" alt="진단서·영상 기록을 바탕으로 병변 조건을 먼저 확인하는 모습" class="w-full h-64 md:h-80 object-cover block">
                             <p class="px-5 py-3 text-xs md:text-sm text-slate-200 font-medium bg-brand-navy border-t border-white/10 word-keep">
                                 진단서·영상 기록을 바탕으로 병변 조건을 먼저 확인합니다.
                             </p>
@@ -567,7 +573,7 @@
                 <p class="text-base md:text-xl text-slate-300 mb-10 word-keep font-light">
                     진단 기록을 바탕으로 현실적인 선택지를 함께 살펴봅니다.
                 </p>
-                <a href="/contact/contact.html" class="inline-block bg-gold-500 hover:bg-gold-400 text-brand-navy font-extrabold text-lg md:text-xl py-4 px-12 rounded-full shadow-[0_0_35px_rgba(245,158,11,0.35)] transform transition hover:scale-105 hover:-translate-y-0.5">
+                <a href="/contact/contact" class="inline-block bg-gold-500 hover:bg-gold-400 text-brand-navy font-extrabold text-lg md:text-xl py-4 px-12 rounded-full shadow-[0_0_35px_rgba(245,158,11,0.35)] transform transition hover:scale-105 hover:-translate-y-0.5">
                     무료 사전 판독 신청
                 </a>
             </div>
